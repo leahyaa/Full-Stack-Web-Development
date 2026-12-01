@@ -1,15 +1,16 @@
 import PropTypes from 'prop-types'
+import { User } from './User.jsx'
 
-export function Post({ title, contents, author }) {
+export function Post({ title, contents, author: userID }) {
   return (
     // eslint-disable-next-line no-irregular-whitespace
     <article>
       <h3>{title}</h3>
       <div>{contents}</div>
-      {author && (
+      {userID && (
         <em>
           <br />
-          Written by <strong>{author}</strong>
+          Written by <User id={userID} />
         </em>
       )}
     </article>
