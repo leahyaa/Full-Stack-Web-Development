@@ -1,24 +1,32 @@
 import PropTypes from 'prop-types'
 import { User } from './User.jsx'
+import { Link } from 'react-router-dom'
+import slug from 'slug'
 
-export function Post({ title, contents, author: userID }) {
+export function Post({ title, contents, author, _id, fullPost = false }) {
   return (
-    // eslint-disable-next-line no-irregular-whitespace
     <article>
-      <h3>{title}</h3>
-      <div>{contents}</div>
-      {userID && (
+      {fullPost ? (
+        <h3>{title}</h3>
+      ) : (
+        <Link to={`/posts/${_id}/${slug(title)}`}>
+          <h3>{title}</h3>
+        </Link>
+      )}
+      {fullPost && <div>{contents}</div>}
+      {author && (
         <em>
-          <br />
-          Written by <User id={userID} />
+          {fullPost && <br />}
+          Written by <User id={author} />
         </em>
       )}
     </article>
   )
 }
-
 Post.propTypes = {
   title: PropTypes.string.isRequired,
   contents: PropTypes.string,
   author: PropTypes.string,
+  _id: PropTypes.string.isRequired,
+  fullPost: PropTypes.bool,
 }
