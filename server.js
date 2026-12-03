@@ -5,6 +5,8 @@ import express from 'express'
 import dotenv from 'dotenv'
 dotenv.config()
 
+/* eslint-env node */
+
 import { generateSitemap } from './generateSitemap.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
