@@ -1,0 +1,5 @@
+{
+  "schema": "https://opulent-sniffle-9pqq77wv5r52p5wg-3000.app.github.dev/graphql",
+  "documents": "src/api/graphql/**/*.{js,jsx}"
+}
+ 

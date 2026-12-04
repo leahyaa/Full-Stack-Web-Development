@@ -66,14 +66,15 @@ export function ViewPost({ postId }) {
       <hr />
       <Link to='/'>Back to main page</Link>
       <br />
+
       <hr />
       {post ? (
         <div>
-          <Post {...post} fullPost />
+          <Post {...post} fullPost id={postId} author={userInfo} />
           <hr /> <PostStats postId={postId} />
         </div>
       ) : (
-        `Post with id ${postId} not found.`
+        `Post with id${postId} not found.`
       )}
     </div>
   )
